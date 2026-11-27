@@ -10,7 +10,7 @@ This skill is the single entry router for the CueFlow general coordination proto
 
 ## Core Principles
 
-1. **Single Entry, Environment-Aware Asynchrony**: Converse through one main entry point. On multi-agent platforms supporting async nested dispatch (e.g. GrokBot, Manus), run **L4 async dual-layer** (background `orchestrator` leads execution while the main chat stays free). On mainstream single-controller coding harnesses, adapt to **L3** (lightweight main-session `orchestrator` + concurrent subagents).
+1. **Single Entry, Environment-Aware Asynchrony**: Converse through one main entry point. On multi-agent platforms supporting async nested dispatch, run **L4 async dual-layer** (background `orchestrator` leads execution while the main chat stays free). On mainstream single-controller coding harnesses, adapt to **L3** (lightweight main-session `orchestrator` + concurrent subagents).
 2. **Strict Single Responsibility, Hub Verification**: Every node declares `Owns` and `Not Owns`. Peer-to-peer handoffs are forbidden—every deliverable returns to `orchestrator` for checklist review before unlocking downstream nodes.
 3. **Dependency Flow & Resource Conflict Isolation**: Dependent steps run strictly in series; nodes that do not contend for the same mutable resource run in parallel.
 4. **On-Demand Workflows, Workspace-Local Evolution**: Every created, promoted, crystallized, or maintained `expert-*` and `workflow-*` skill lives inside the current project workspace's local skills directory.
@@ -25,7 +25,7 @@ This skill is the single entry router for the CueFlow general coordination proto
 3. **Draft Blueprint & Two-Option Launch**:
    - Allocate an isolated run directory `<workspace>/.workflow-runs/<YYYYMMDD-HHMM>-<slug>/` (storing `blueprint.md`, `ledger.md`, and `artifacts/`; remind the user to add `.workflow-runs/` to `.gitignore` on first creation).
    - Invoke `workflow-builder` to draft `blueprint.md` first, then present two choices:
-     - **Option 1: `workflow-review` two-phase pre-flight review** (check expert gaps with ready-to-use temporary owner prompt drafts + four-question reachability fog clearing -> revise blueprint before launch).
+     - **Option 1: `workflow-review` two-phase pre-flight review** (check expert gaps with ready-to-use temporary owner prompt drafts + reachability pre-check -> revise blueprint before launch).
      - **Option 2: Direct launch** (remind the user they can attach pre-launch notes/overrides now -> merge into blueprint, let `task-orchestrator` auto-fill missing temporary owner prompts wrapped with `task-worker`, and start immediately).
    - If the user already said "start directly" upfront, draft `blueprint.md` and proceed immediately via Option 2.
 4. **Execute & Wrap Up**: Hand off to `task-orchestrator` (+ `task-worker`) to drive execution and maintain `ledger.md`. Upon final delivery, output a concise retrospective and note that the user can manually run `maintain-workflow-skill` to refine workspace prompts / promote successful temporary owners, or `workflow-crystallizer` to save a newly proven flow.

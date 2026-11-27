@@ -1,6 +1,6 @@
-# Reachability Pre-Flight Checklist (Four-Question Fog Clearing)
+# Reachability Pre-Check Checklist
 
-Reference for `workflow-review` Phase 2. Clear obvious execution friction before launch while keeping user cognitive load minimal.
+Reference for `workflow-review` Phase 2. Identify obvious execution blockers before launch while keeping user cognitive load minimal.
 
 ## 1. Probe Silently Before Asking
 
@@ -10,17 +10,17 @@ Use the active environment's native read-only capabilities (without assuming a f
 
 Fill confirmed facts straight into `blueprint.md` instead of asking the user.
 
-## 2. Four Reachability Questions (Per Node)
+## 2. Core Check Dimensions (Per Node)
 
 1. **Tools & Invocation**: Is the required execution tool explicitly named and actually invokable in the target environment?
 2. **Inputs & Permissions**: Are source inputs, upstream deliverables, network access, credentials, and permissions in place with no hidden gaps?
-3. **Handoff Carrier**: Are same-host paths clear, or is a downstream-accessible carrier agreed for cross-host handoffs (such as a Git branch, cloud-drive folder, or shared URL)?
+3. **Handoff Channel**: Are same-host paths clear, or is a downstream-accessible carrier agreed for cross-host handoffs (such as a Git branch, cloud-drive folder, or shared URL)?
 4. **Verifiability**: Can the required verification evidence actually be produced, or should an honest fallback verification method be agreed upfront?
 
-## 3. Low-Load Combined Pre-Flight Report Template
+## 3. Combined Pre-Flight Report Template
 
 ```markdown
-## Pre-Flight Review Report (Phase 1: Experts & Structure + Phase 2: Reachability)
+## Pre-Flight Review Report (Phase 1: Experts & Structure + Phase 2: Reachability Pre-Check)
 
 ### Auto-Probed & Filled (No Action Needed)
 - <Brief summary of confirmed facts already merged into blueprint.md>
@@ -34,7 +34,7 @@ Fill confirmed facts straight into `blueprint.md` instead of asking the user.
 ### 🟡 High-Friction Items (Optional Quick Optimization)
 - **Node <Ny>**: <Friction summary> -> **Suggestion**: <One-sentence optimization>
 
-### 🌫️ Downstream Dynamic Fog (Handled Dynamically by `orchestrator` at Runtime)
+### ⏳ Downstream Runtime Unknowns (Handled Dynamically by `orchestrator` at Runtime)
 - <Unknowns that depend on upstream output and cannot be settled upfront>
 
 (If Phase 1 found expert gaps, attach the corresponding temporary owner prompt drafts here.)

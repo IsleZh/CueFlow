@@ -7,7 +7,7 @@
 | `workflow-help` | Manual `/workflow-help` | Read-only guide, routing decision tree, ready-to-send prompts, troubleshooting | Recommends and stops; never executes |
 | `workflow` | Manual `/workflow` | Main entry: probe tier (L4 -> L1), init run dir, gate demand, route | Pick Option 1 or Option 2 after blueprint |
 | `workflow-builder` | Chained by `/workflow` or explicit | Decompose dependencies & boundaries, draft `blueprint.md`, offer two options | User chooses review or direct launch |
-| `workflow-review` | Option 1 or explicit | Two-phase pre-flight review: expert gaps + 4-question reachability fog clearing | Lightweight choices on hard blockers only |
+| `workflow-review` | Option 1 or explicit | Two-phase pre-flight review: expert gaps + reachability pre-check | Lightweight choices on hard blockers only |
 | `task-orchestrator` | Chained on launch | Hub coordinator (`orchestrator`): fill temp owners, ledger, scheduling, verification (max 2 retries) | Escalates on red lines, human handoff, or 3rd failure |
 | `task-worker` | Auto-activated on dispatch | Thin wrapper: intake check, boundaries, externalized artifact refs, concise receipt | Stops on scope creep or red lines |
 | `maintain-workflow-skill` | Manual only | Review run artifacts, refine workspace `workflow-*`/`expert-*`, confirm temp-owner promotion | Presents 4-axis proposal; edits only after approval |
@@ -33,7 +33,7 @@
 
 | Symptom | Likely Cause | Fix |
 | :--- | :--- | :--- |
-| Main chat cannot keep conversing freely during a long run | L4 async dual-layer targets multi-agent platforms (GrokBot/Manus); single-controller coding harnesses default to L3 | Expected adaptation: under L3, main session delegates all heavy work to concurrent subagents and persists state to `ledger.md` |
+| Main chat cannot keep conversing freely during a long run | L4 async dual-layer requires multi-agent platforms with async nested dispatch; single-controller coding harnesses default to L3 | Expected adaptation: under L3, main session delegates all heavy work to concurrent subagents and persists state to `ledger.md` |
 | An expert edited files outside its scope | `Not Owns` or mutable-resource isolation was too vague | Have `orchestrator` return for revision (max 2); afterward tighten boundaries with `/maintain-workflow-skill` |
 | Mid-run block due to missing tool or handoff path | Reachability pre-flight review was skipped | Have `orchestrator` run a quick local probe and offer hot-degradation choices; pick Option 1 next time |
 | Blocked on login, verification, approval, or manual step | Automation cannot cross human gates or red lines | Keep state intact and mark `Awaiting Human Handoff`; resume in place once completed |

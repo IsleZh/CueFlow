@@ -13,7 +13,7 @@ Inspect the current environment read-only before running commands:
 
 1. **Identify the host environment**:
    - **Coding Harness**: Cursor, Claude Code, Codex, OpenCode, Antigravity, etc.
-   - **Multi-Bot / Multi-Agent Platform**: GrokBot, Manus, or platforms where skills are mounted per Bot.
+   - **Multi-Bot / Multi-Agent Platform**: platforms where skills are mounted per Bot.
 2. **Check available tools**: detect whether `npx` (Node.js), `git`, and `python3` / `python` are installed.
 
 ---
@@ -100,7 +100,7 @@ foreach ($s in $skills) {
 Remove-Item -Path $tmp -Recurse -Force
 ```
 
-### Method C: Multi-Bot Platforms (GrokBot / Manus, etc.)
+### Method C: Multi-Bot / Multi-Agent Platforms
 
 Mount `skills/<name>/SKILL.md` by role:
 - **Main / Orchestrator Bot**: `workflow`, `workflow-help`, `workflow-builder`, `workflow-review`, `task-orchestrator`, `maintain-workflow-skill`, `create-expert`, `workflow-crystallizer`.

@@ -42,7 +42,7 @@ This skill turns a concrete requirement into a **well-bounded, dependency-ordere
 ```
 
 Stop after drafting and present two clear choices:
-1. **Option 1: Run `workflow-review` (Two-Phase Pre-Flight Review)** — checks expert gaps (drafting ready-to-use temporary owner prompts) and clears reachability fog before revising `blueprint.md` and launching.
+1. **Option 1: Run `workflow-review` (Two-Phase Pre-Flight Review)** — checks expert gaps (drafting ready-to-use temporary owner prompts) and runs a reachability pre-check before revising `blueprint.md` and launching.
 2. **Option 2: Direct Launch** — auto-generates temporary owner prompts for any `Pending` nodes, injects `task-worker`, and starts immediately; **remind the user** they can attach any pre-launch notes right now (swapping an expert, supplying paths/params, skipping a node, or adding constraints).
 
 ## References
