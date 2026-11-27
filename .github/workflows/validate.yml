@@ -1,0 +1,22 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main, chinese]
+  pull_request:
+    branches: [main, chinese]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate all SKILL.md files
+        run: python3 skills/create-expert/scripts/validate-workspace-skills.py skills
