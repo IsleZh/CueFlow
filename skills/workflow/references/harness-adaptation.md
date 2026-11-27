@@ -4,7 +4,7 @@
 
 | 档位 | 代表环境 | 架构落法 | 核心防失控护栏 |
 | :--- | :--- | :--- | :--- |
-| **L4 异步双层多智能体** | **GrokBot、Manus** 等支持异步嵌套调度的多智能体平台 | 主入口只管对齐与汇报；后台异步 orchestrator 独立推进并调度各专家节点，主入口保持空闲 | 各运行独占 `.workflow-runs/<run-id>/`；大产物外置传引用 |
+| **L4 异步双层多智能体** | 支持异步嵌套调度的多智能体平台 | 主入口只管对齐与汇报；后台异步 orchestrator 独立推进并调度各专家节点，主入口保持空闲 | 各运行独占 `.workflow-runs/<run-id>/`；大产物外置传引用 |
 | **L3 单主控 Subagent（本地编码默认）** | Claude Code、Codex、Cursor 等单主控编码 Harness | 主会话暂代 orchestrator，按依赖并发/串行派生独立专家 Subagent，持续落盘 `ledger.md` | **主会话严禁亲自干重型检索或批量读大文件**；单 Subagent 最多挂 1 个主专家 + `task-worker` |
 | **L2 平级团队 / Swarm** | 共享任务看板 + 队员直连消息（Agent Teams 等） | 主会话当 Team Lead / orchestrator，看板锁死前后依赖 | 硬约束禁止队员私下越过 orchestrator 交接，须回传验收再解锁下游 |
 | **L2b 多 Bot 协作** | 一组常驻外部领域 Bot | 主控/orchestrator Bot 统管调度；专家 Bot 挂载 `expert-*` + `task-worker` | 所有交付回传 orchestrator Bot；黑盒 Bot 不改内部流程，由其做输入输出翻译 |

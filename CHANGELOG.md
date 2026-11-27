@@ -9,7 +9,7 @@ All notable changes to **CueFlow** will be documented in this file.
   - `workflow` — Main entry router (`/workflow`) with environment tier detection (L4 → L1), `.workflow-runs/<run-id>/` isolation, and two-option launch flow.
   - `workflow-help` — Read-only guide and decision-tree router (`/workflow-help`) that recommends and stops without running tasks.
   - `workflow-builder` — Requirement decomposition, dependency topology drafting, and blueprint authoring.
-  - `workflow-review` — Two-phase pre-flight review (Phase 1: expert gap check & ready-to-use temporary owner prompt draft; Phase 2: four-question reachability fog-of-war clearing).
+  - `workflow-review` — Two-phase pre-flight review (Phase 1: expert gap check & ready-to-use temporary owner prompt draft; Phase 2: reachability pre-check across tooling, inputs/permissions, handoffs, and verifiability).
   - `task-orchestrator` — Hub-and-Spoke coordinator with ledger maintenance, resource-conflict isolation, three-state evidence verification, retry circuit breaker (max 2), and `待人工接力` handoff.
   - `task-worker` — Thin wrapper protocol preserving native expert methods while enforcing boundary checks, externalized artifact references, and concise delivery receipts.
   - `maintain-workflow-skill` — Manual post-run maintenance for workspace-local workflows/experts and temporary-owner promotion.

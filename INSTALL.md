@@ -13,7 +13,7 @@
 
 1. **识别当前宿主环境**：
    - **Coding Harness**：Cursor、Claude Code、Codex、OpenCode、Antigravity 等；
-   - **多 Bot / 多智能体平台**：GrokBot、Manus 或其他按 Bot 挂载 Skill 的平台。
+   - **多 Bot / 多智能体平台**：支持按 Bot 挂载 Skill 的多智能体平台。
 2. **检查可用工具**：探测本机是否具备 `npx`（Node.js）、`git` 以及 `python3` / `python`。
 
 ---
@@ -98,7 +98,7 @@ foreach ($s in $skills) {
 Remove-Item -Path $tmp -Recurse -Force
 ```
 
-### 方式 C：多 Bot 平台（GrokBot / Manus 等）
+### 方式 C：多 Bot / 多智能体平台
 
 按角色分别挂载 `chinese` 分支 `skills/<name>/SKILL.md`：
 - **主入口 / 编排 Bot**：`workflow`、`workflow-help`、`workflow-builder`、`workflow-review`、`task-orchestrator`、`maintain-workflow-skill`、`create-expert`、`workflow-crystallizer`；

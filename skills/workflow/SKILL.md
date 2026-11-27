@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 ## 核心原则
 
-1. **单一入口，按环境异步**：对外只与主入口沟通；在支持异步嵌套调度的多智能体平台（如 GrokBot、Manus 等）运行 **L4 异步双层**，在主流单主控编码 Harness 默认落为 **L3**（主会话轻量化调度 + 并发 Subagent）。
+1. **单一入口，按环境异步**：对外只与主入口沟通；在支持异步嵌套调度的多智能体平台运行 **L4 异步双层**，在主流单主控编码 Harness 默认落为 **L3**（主会话轻量化调度 + 并发 Subagent）。
 2. **单一职责，中心验收**：每个节点明写 `Owns` 与 `Not Owns`；禁止专家私下直传，所有交付经 orchestrator 审清单后再转下游。
 3. **串并行按依赖，按资源防冲突**：有前置依赖的串行，互不争抢同一可变资源的并行。
 4. **按需直出，项目本地演进**：新建、转正、沉淀与维护的 `expert-*` 与 `workflow-*` 均落盘在当前工作区本地技能目录。
@@ -25,7 +25,7 @@ disable-model-invocation: true
 3. **编排落稿与双选项分流**：
    - 分配独立运行目录 `<workspace>/.workflow-runs/<YYYYMMDD-HHMM>-<slug>/`（存放 `blueprint.md`、`ledger.md` 与 `artifacts/`，首次创建提醒加入 `.gitignore`）。
    - 调用 `workflow-builder` 先行落稿 `blueprint.md`，给出两个选项：
-     - **选项 1：`workflow-review` 两阶段预审查**（查专家缺口并给临时提示词草稿 + 揭开可达性迷雾扫阻力 -> 修订蓝图后启动）。
+     - **选项 1：`workflow-review` 两阶段预审查**（专家缺口审查与临时提示词草稿 + 可达性预检查 -> 修订蓝图后启动）。
      - **选项 2：直接启动**（提醒用户可顺手补充本次执行前补充项 -> 合入蓝图，由 `task-orchestrator` 自动补齐缺失临时专家提示词并注入 `task-worker` 后直接启动）。
    - 若用户最初已明说「直接开始」，落稿蓝图后按选项 2 直接推进。
 4. **执行与收尾**：由 `task-orchestrator`（+ `task-worker`）推进并维护 `ledger.md`；终态交付后输出复盘摘要，提示可按需手动调用 `maintain-workflow-skill` 维护提示词/升级临时负责人，或调用 `workflow-crystallizer` 固化全新流程。

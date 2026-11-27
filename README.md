@@ -5,17 +5,60 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A lightweight, domain-agnostic **multi-expert Agent Skill coordination protocol** (`v0.1`).
+**CueFlow** is a lightweight, domain-agnostic **multi-expert Agent Skill coordination protocol** (`v0.1`) that helps AI agents collaborate like a real engineering team—clear boundaries, dependency-ordered execution, and verified handoffs—without locking you into specific tools, hosts, or delivery channels.
 
-CueFlow focuses purely on **requirement decomposition, explicit ownership boundaries, dependency-aware scheduling, delivery verification, and workspace-local evolution**. It deliberately avoids locking you into specific tools, hosts, or delivery channels—whether your workflow uses local CLIs, APIs, browsers, desktop GUIs, cloud VMs, Git branches, or cloud drives, the protocol stays out of your way.
-
-> **Branches**: `main` ships the **pure English edition** of all skills; [`chinese`](https://github.com/IsleZh/CueFlow/tree/chinese) is the primary development branch shipping the **Chinese edition** (changes are developed on `chinese` and synced back to `main`).
+> **Branches**: `main` ships the pure English edition of all skills; [`chinese`](https://github.com/IsleZh/CueFlow/tree/chinese) is the primary development branch shipping the Chinese edition.
 
 ---
 
-## Quick Install (Let Your AI Agent Do It)
+## Core Design Philosophy
 
-Paste one line into your AI Agent (Cursor, Claude Code, Codex, Antigravity, GrokBot, Manus, etc.). The agent will read `INSTALL.md`, confirm your scope, install the skills, and run verification automatically:
+1. **Single Entry, Environment-Aware Asynchrony**: Converse through one main entry point. On multi-agent platforms supporting async nested dispatch, a background `orchestrator` drives execution while the main chat stays free; on single-controller coding harnesses, it adapts to lightweight main-session coordination plus concurrent subagents.
+2. **Strict Single Responsibility**: Every node defines both **Owns** and **Not Owns**. Peer-to-peer private handoffs are forbidden—every deliverable returns to `orchestrator` for checklist verification before unlocking downstream nodes.
+3. **Clear Flow, Serial + Parallel by Delivery Dependency**: Dependent steps run strictly in series (e.g. art production -> `orchestrator` review -> asset pipeline ingestion -> `orchestrator` review), while non-blocking tracks run in parallel (e.g. greybox logic development), converging for final integration and verification.
+4. **On-Demand Workflows, Workspace-Local Evolution**: Never hand-maintain brittle process docs upfront. Draft workflows on demand, and store every created, promoted, crystallized, or maintained `expert-*` and `workflow-*` skill directly inside the active project workspace.
+
+---
+
+## Quick Start & 15-Second Walkthrough
+
+### 15-Second Walkthrough
+
+```text
+You:   /workflow Build a new combat skill with art assets and in-engine verification.
+
+Agent: [Blueprint drafted] -> .workflow-runs/20261127-combat-skill/blueprint.md
+       - Track A (serial):   N1 Art Production -> orchestrator review -> N2 Asset Pipeline -> review
+       - Track B (parallel): N3 Dev Greybox Logic -> orchestrator review
+       - Merge (N2 + N3):    N4 Dev Final Integration & Engine Verification
+       - Gap detected:       N1 has no local workspace expert yet (marked Pending)
+
+       Choose how to proceed:
+       1. Run workflow-review (expert gap prompt draft + reachability pre-flight check)
+       2. Launch directly (attach pre-launch notes if needed; missing experts get
+          auto-generated prompts wrapped with task-worker)
+
+You:   2, use branch feat/fireball and skip formal art for this round (use greybox placeholder).
+
+Agent: Updated blueprint -> initialized ledger.md -> dispatching N3 & N4...
+       (After delivery) Done with evidence summary and retrospective.
+       Tip: run /maintain-workflow-skill to refine workspace prompts or promote successful temp owners.
+```
+
+### 4 Everyday Commands
+
+- **Start a new task or reuse a saved flow**: run `/workflow <goal or spec path>` → pick Option 1 (pre-flight review) or Option 2 (direct launch with optional pre-launch notes). When reusing a saved workflow, override experts verbally anytime or add "start directly".
+- **Add a project expert**: run `/create-expert` (inspects the active workspace first and writes `expert-<slug>` locally).
+- **Refine & save after a run**: manually run `/maintain-workflow-skill` to tune workspace prompts and confirm promoting successful temporary owners; run `/workflow-crystallizer` to save a proven dynamic flow as `workflow-<slug>`.
+- **Not sure which skill to use / troubleshooting**: run `/workflow-help` or `/workflow-help <your situation>` (read-only guide; recommends a command and stops without running tasks).
+
+---
+
+## Installation
+
+### Recommended: Let Your AI Agent Install It
+
+Paste one line into your AI Agent (Cursor, Claude Code, Codex, Antigravity, etc.). The agent will read `INSTALL.md`, confirm your scope, install the skills, and run verification automatically:
 
 ```text
 # Pure English edition (main branch)
@@ -45,110 +88,94 @@ npx -y skills add IsleZh/CueFlow -g \
 npx -y skills add IsleZh/CueFlow -g --all -y
 ```
 
-See [INSTALL.md](INSTALL.md) for offline/manual installation, multi-Bot setup, and verification commands.
+See [INSTALL.md](INSTALL.md) for offline copy and multi-Bot setup.
 
 ---
 
-## 15-Second Walkthrough
+## What It Does & How It Runs
 
-```text
-You:   /workflow Build a new combat skill with art assets and in-engine verification.
+### 1. Three-Layer Overview & Included Skills
 
-Agent: [Tier: L3 Subagent Harness] Drafted blueprint -> .workflow-runs/20261127-combat-skill/blueprint.md
-       - Track A (serial):   N1 Art Production -> orchestrator review -> N2 Asset Pipeline -> review
-       - Track B (parallel): N3 Dev Greybox Logic -> orchestrator review
-       - Merge (N2 + N3):    N4 Dev Final Integration & Engine Verification
-       - Gap detected:       N1 has no local workspace expert yet (marked Pending)
+```mermaid
+flowchart TD
+    subgraph L1["L1 General Protocol Kernel · 9 Core Skills"]
+        WH["workflow-help · Read-only guide & troubleshooting"]
+        WF["workflow · Main entry /workflow"]
+        WB["workflow-builder · Requirement breakdown & blueprint"]
+        WR["workflow-review · Expert gap check & reachability review"]
+        TO["task-orchestrator · Scheduling hub & delivery review"]
+        TW["task-worker · Thin wrapper for worker nodes"]
+        MW["maintain-workflow-skill · Post-run maintenance & promotion"]
+        CE["create-expert · Create or promote workspace experts"]
+        WC["workflow-crystallizer · Save proven flows as workflow-*"]
+    end
 
-       Choose how to proceed:
-       1. Run workflow-review (expert gap prompt draft + 4-question reachability fog clearing)
-       2. Launch directly (you may add pre-launch overrides/params; missing experts get
-          auto-generated prompts wrapped with task-worker)
+    subgraph L2["L2 Domain Expert Pool · expert-* (Project-Local + 3 Examples)"]
+        E1["expert-art-production-lead"]
+        E2["expert-asset-pipeline-lead"]
+        E3["expert-dev-lead"]
+        E4["More project experts..."]
+    end
 
-You:   2, use branch feat/fireball and skip formal art for this round (use greybox placeholder).
+    subgraph L3["L3 Stable Workflows · workflow-* (Saved in Project Workspace)"]
+        W1["workflow-meta-dev (example)"]
+        W2["workflow-combat-dev (example)"]
+    end
 
-Agent: Updated blueprint -> initialized ledger.md -> dispatching N3 & N4...
-       (After delivery) Done with evidence summary.
-       Tip: run /maintain-workflow-skill to refine workspace prompts or promote successful temp owners.
+    WF --> WB
+    WF -.->|"match saved flow"| L3
+    WB -.->|"match experts"| L2
+    WB --> WR
+    TO -->|"dispatch with task-worker"| L2
+    TO -.-> WC
+    WC --> L3
+    MW -.-> CE
+    CE --> L2
 ```
 
----
+| Skill | What It Does |
+| :--- | :--- |
+| `workflow` | `/workflow` entry: adapts to the active environment, gates scope, and routes the full lifecycle |
+| `workflow-help` | `/workflow-help` read-only guide: answers questions, recommends skill chains, and troubleshoots |
+| `workflow-builder` | Analyzes requirements, matches experts, drafts a dependency blueprint, and offers review vs. direct launch |
+| `workflow-review` | Optional 2-phase pre-flight review: drafts prompts for missing experts and clears tool/handoff blockers |
+| `task-orchestrator` | Central hub: maintains the progress ledger, schedules serial/parallel nodes, and verifies deliverables |
+| `task-worker` | Thin wrapper for execution nodes: intake checks, ownership boundaries, externalized artifacts, concise receipts |
+| `maintain-workflow-skill` | Manual post-run refinement of workspace workflows/experts and temporary-owner promotion |
+| `create-expert` | Inspects the active workspace and creates or promotes `expert-<slug>` locally |
+| `workflow-crystallizer` | Compiles a proven dynamic flow into a reusable workspace `workflow-<slug>` |
+| 3 `expert-*` examples | Optional bundled game-dev expert examples (art production, asset pipeline, engineering) |
 
-## Core Design Philosophy
+### 2. Real Collaboration Flow (Serial + Parallel + Gate Review)
 
-1. **Single Entry, Environment-Aware Asynchrony**: Always converse through one main entry point. On async multi-agent platforms (e.g. GrokBot, Manus), runs **L4 async dual-layer** (background `orchestrator` leads execution while the main chat stays free). On mainstream single-controller coding harnesses (Claude Code, Codex, Cursor), adapts cleanly to **L3** (lightweight main-session `orchestrator` + concurrent subagents, keeping heavy work out of the main context).
-2. **Strict Single Responsibility**: Every node defines both **Owns** and **Not Owns**. Peer-to-peer messaging chaos is forbidden—every deliverable returns to `orchestrator` for checklist verification before unlocking downstream nodes.
-3. **Clear Dependency Flow & Conflict-Free Parallelism**: Dependent steps run strictly in series; nodes that do not contend for the same mutable resource run in parallel. Artifacts pass as **downstream-accessible references** (local paths, Git commits, cloud-drive links, etc.) without hardcoding carriers.
-4. **On-Demand Workflows, Workspace-Local Evolution**: Never hand-maintain brittle process docs upfront. Draft workflows on demand, and let every newly created, promoted, crystallized, or maintained `expert-*` / `workflow-*` skill live inside the **current project workspace**, with runtime ledgers isolated under `.workflow-runs/<run-id>/`.
-
----
-
-## Repository Layout
-
-All 12 skills sit flat under `skills/<skill-name>/SKILL.md` with 1:1 folder-to-`name` matching:
-- **5 explicit entry & asset-mutating skills** set `disable-model-invocation: true` to prevent accidental triggers in casual chat.
-- **7 internal stage, wrapper & expert skills** remain auto-invokable with narrow trigger descriptions so both Harness chaining and multi-Bot mounting work seamlessly.
-
-```text
-CueFlow/
-├── README.md                                       # English overview (this file)
-├── README.zh-CN.md                                 # Simplified Chinese overview
-├── INSTALL.md                                      # Agent-facing installation guide
-├── CONTRIBUTING.md
-├── CHANGELOG.md
-├── LICENSE                                         # MIT
-├── .gitattributes
-├── .gitignore
-├── .github/workflows/validate.yml                  # CI skill compliance check
-└── skills/
-    ├── workflow-help/                              # [Read-Only Router] /workflow-help (guide & troubleshoot, never executes)
-    ├── workflow/                                   # [Main Entry] /workflow (tier probe, run-dir init, demand routing)
-    ├── workflow-builder/                           # [Design] Blueprint drafting with dependencies & two-option handoff
-    ├── workflow-review/                            # [Optional Pre-Flight] Phase 1 expert gap + Phase 2 reachability fog clearing
-    ├── task-orchestrator/                          # [Runtime Hub] Scheduling, ledger, 3-state verification, retry cap, human handoff
-    ├── task-worker/                                # [Runtime Spoke] Thin wrapper auto-activated on dispatch orders
-    ├── maintain-workflow-skill/                    # [Manual Maintenance] Refine workspace skills & promote temp owners
-    ├── create-expert/                              # [Asset Authoring] Workspace-first expert creation & validation scripts
-    ├── workflow-crystallizer/                      # [Crystallizer] Compile proven runs into workspace workflow-* skills
-    ├── expert-art-production-lead/                 # [Optional Example] Art production expert
-    ├── expert-asset-pipeline-lead/                 # [Optional Example] Asset pipeline expert
-    └── expert-dev-lead/                            # [Optional Example] Engineering & integration expert
-```
-
----
-
-## End-to-End Flow
+Using a game feature as an example of dependency-driven collaboration:
 
 ```mermaid
 flowchart LR
-    Help["/workflow-help (Read-only guide)"] -.-> Start
-    Start["/workflow + Requirement"] --> Env["Probe Tier (L4 -> L1) + Route"]
-    Env -->|"Matches workspace workflow-*"| Stable["Load Stable Workflow"]
-    Env -->|"Small single step"| Light["Suggest Direct Execution"]
-    Env -->|"Multi-node task"| Build["workflow-builder drafts blueprint.md"]
+    Me["You (set goal / approve)"] <-->|"single entry"| Main["Main Entry Agent"]
+    Main -->|"confirm or launch"| OR["orchestrator (schedules & reviews)"]
+    OR -.->|"milestones / red lines / human handoff"| Main
 
-    Build --> Choice["Two-Option Choice"]
-    Choice -->|"Option 1: Review"| Review["workflow-review: Expert Gaps + 4-Question Fog Check"]
-    Choice -->|"Option 2: Direct Launch"| FastStart["Merge Overrides + Auto Temp-Owner + Inject task-worker"]
+    subgraph TrackA["Track A: Asset Line (dependent, serial)"]
+        Art["Art Production Lead"] --> G1["orchestrator review"]
+        G1 --> Pipe["Asset Pipeline Lead (audit & ingest)"]
+        Pipe --> G2["orchestrator review"]
+    end
 
-    Stable --> Exec["task-orchestrator executes & tracks ledger.md"]
-    Review --> Exec
-    FastStart --> Exec
+    subgraph TrackB["Track B: Logic Line (independent, parallel)"]
+        DevGray["Engineering Lead (greybox logic)"] --> G3["orchestrator review"]
+    end
 
-    Exec --> Done["Deliver Evidence + Retrospective"]
-    Done -.->|"Manual Maintenance"| Maintain["maintain-workflow-skill refines workspace skills"]
-    Maintain -.->|"Promote Temp Owner"| CreateExp["create-expert writes workspace expert-*"]
-    Done -.->|"Crystallize Flow"| Cryst["workflow-crystallizer writes workspace workflow-*"]
+    subgraph Merge["Merge Phase (starts after A & B pass)"]
+        Realize["Engineering Lead (integration + engine check)"] --> G4["orchestrator acceptance"]
+        G4 --> Done["Delivery (maintain or crystallize)"]
+    end
+
+    OR --> Art
+    OR --> DevGray
+    G2 --> Realize
+    G3 --> Realize
 ```
-
----
-
-## Quick Start After Install
-
-- **Not sure which skill to use?** Run `/workflow-help` or `/workflow-help <your situation>`.
-- **Start a complex task:** Run `/workflow <goal or spec path>` → pick Option 1 (two-phase pre-flight review) or Option 2 (direct launch with optional pre-launch notes).
-- **Add a project-specific expert:** Run `/create-expert` (inspects your current workspace first and writes to your local workspace skills directory).
-- **Evolve after a run:** Run `/maintain-workflow-skill` to refine workspace prompts or promote a successful temporary owner; run `/workflow-crystallizer` to save a proven flow for reuse.
 
 ---
 
